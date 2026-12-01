@@ -10,6 +10,8 @@ export interface Association {
   kind: string;
   city: string;
   province: string;
+  /** Quartiere o zona della sede, mostrato nella colonna Località. */
+  district: string;
   sectors: string[];
   mode: ParticipationMode;
   contactName: string;

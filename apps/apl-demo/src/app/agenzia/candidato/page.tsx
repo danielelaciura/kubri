@@ -51,7 +51,7 @@ function CandidateView() {
         {shared ? (
           <Button variant="secondary" onClick={() => setDownloaded(true)}>
             {downloaded ? <Check className="size-4 text-good" aria-hidden="true" /> : <Download className="size-4" aria-hidden="true" />}
-            {downloaded ? "Scheda pronta per l'azienda" : "Scarica la scheda per l'azienda"}
+            {downloaded ? "Scheda PDF esportata" : "Export scheda in PDF"}
           </Button>
         ) : null}
       </div>

@@ -18,6 +18,7 @@ export default function NetworkPage() {
           <thead className="text-[12px] text-ink-3">
             <tr className="border-b border-line">
               <th className="px-5 py-2.5 font-medium">Associazione</th>
+              <th className="px-3 py-2.5 font-medium">Località</th>
               <th className="px-3 py-2.5 font-medium">Settori</th>
               <th className="px-3 py-2.5 font-medium">Partecipazione</th>
               <th className="px-3 py-2.5 text-right font-medium">Candidati</th>
@@ -34,8 +35,14 @@ export default function NetworkPage() {
                   <td className="px-5 py-3">
                     <span className="block font-semibold">{a.name}</span>
                     <span className="block text-[12px] text-ink-3">
-                      {a.kind} · {a.city} · referente {a.contactName}
+                      {a.kind} · referente {a.contactName}
                     </span>
+                  </td>
+                  <td className="px-3 py-3">
+                    <span className="block whitespace-nowrap text-ink">
+                      {a.city} ({a.province})
+                    </span>
+                    <span className="block text-[12px] text-ink-3">{a.district}</span>
                   </td>
                   <td className="px-3 py-3">
                     <span className="flex flex-wrap gap-1">

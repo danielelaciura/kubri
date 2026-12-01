@@ -13,10 +13,6 @@ export default function AgencyHome() {
   const active = offers.filter((o) => o.status === "pubblicata").length;
   const toReview = proposals.filter((p) => p.status === "proposto").length;
   const feed = notifications.filter((n) => n.audience === "agenzia").slice(0, 6);
-  // Località delle associazioni, con il numero quando sono più d'una: "Torino (3), Moncalieri, …"
-  const byCity = new Map<string, number>();
-  for (const a of ASSOCIATIONS) byCity.set(a.city, (byCity.get(a.city) ?? 0) + 1);
-  const localities = [...byCity].map(([city, n]) => (n > 1 ? `${city} (${n})` : city)).join(", ");
 
   return (
     <>
@@ -34,7 +30,7 @@ export default function AgencyHome() {
       <Section className="mb-6 grid grid-cols-2 divide-line lg:grid-cols-4 lg:divide-x">
         <Stat label="Offerte attive" value={active} href="/agenzia/offerte" />
         <Stat label="Candidati da valutare" value={toReview} hint="proposti dalle associazioni" href="/agenzia/offerte" />
-        <Stat label="Associazioni nella rete" value={ASSOCIATIONS.length} hint={localities} href="/agenzia/rete" />
+        <Stat label="Associazioni nella rete" value={ASSOCIATIONS.length} href="/agenzia/rete" />
         <Stat label="Candidati nel database" value={candidates.length} hint="condivisi dalla rete" href="/agenzia/candidati" />
       </Section>
 

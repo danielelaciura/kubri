@@ -75,5 +75,7 @@ jobs:
       - run: docker build -f apps/chatbot/Dockerfile -t kubri-chatbot:ci .
       - name: The image contains no .env file
         run: |
-          found=$(docker run --rm --entrypoint sh kubri-chatbot:ci -c 'find / \( -name ".env" -o -name ".env.*" \) ! -name ".env.example" -not -path "/proc/*" 2>/dev/null')
+          # As root, so find can enter every directory; "; true" because find still exits 1
+          # on the unreadable /proc and /sys entries, which would end this step under bash -e.
+          found=$(docker run --rm --user root --entrypoint sh kubri-chatbot:ci -c 'find / \( -name ".env" -o -name ".env.*" \) ! -name ".env.example" -not -path "/proc/*" 2>/dev/null; true')
           if [ -n "$found" ]; then echo "$found"; exit 1; fi

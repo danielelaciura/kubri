@@ -10,5 +10,5 @@ export const SlugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "kebab-
 export const HttpsUrlSchema = z
   .url()
   .refine((value) => URL.canParse(value) && new URL(value).protocol === "https:", {
-    message: "must be an https: URL",
+    error: "must be an https: URL",
   });

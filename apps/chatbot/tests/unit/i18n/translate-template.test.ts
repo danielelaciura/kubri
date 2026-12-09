@@ -17,7 +17,8 @@ function setup(translator: Translator = new FakeTranslator()) {
 
 describe("resolveTemplate", () => {
   it("uses the Italian text for Italian, without translating", async () => {
-    const { services, translator } = setup();
+    const translator = new FakeTranslator();
+    const { services } = setup(translator);
 
     expect(await resolveTemplate(TEXT, "it", "system", services)).toEqual({
       template: "Ciao {name}",
@@ -25,11 +26,12 @@ describe("resolveTemplate", () => {
       source: "reference",
       isCurated: true,
     });
-    expect((translator as FakeTranslator).requests).toEqual([]);
+    expect(translator.requests).toEqual([]);
   });
 
   it("prefers a curated translation", async () => {
-    const { services, translator } = setup();
+    const translator = new FakeTranslator();
+    const { services } = setup(translator);
 
     const result = await resolveTemplate({ ...TEXT, en: "Hi {name}" }, "en", "campaign", services);
 
@@ -39,7 +41,7 @@ describe("resolveTemplate", () => {
       source: "curated",
       isCurated: true,
     });
-    expect((translator as FakeTranslator).requests).toEqual([]);
+    expect(translator.requests).toEqual([]);
   });
 
   it.each([true, false])("uses the cache, curated only if reviewed (%s)", async (reviewed) => {

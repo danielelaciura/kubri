@@ -85,7 +85,8 @@ describe("createKubriClient (spec §12.1, R6)", () => {
   });
 
   it("treats an opaque redirect (status 0) as definitive too", async () => {
-    const opaque = { status: 0, ok: false, text: () => Promise.resolve("") } as Response;
+    // Response.error() is a real Response with status 0, like the opaque redirect.
+    const opaque = Response.error();
     const { client: c } = client(() => opaque);
 
     expect(await c.send(BODY)).toMatchObject({ ok: false, kind: "permanent" });

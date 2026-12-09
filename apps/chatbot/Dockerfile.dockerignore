@@ -13,7 +13,8 @@ apps/*
 **/dist
 **/coverage
 **/src/generated
-apps/chatbot/evals/reports
+# Evals (synthetic datasets, baselines, reports) run from a laptop, never in production.
+apps/chatbot/evals
 apps/chatbot/tests
 apps/chatbot/docs
 supabase

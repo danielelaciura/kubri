@@ -322,7 +322,7 @@ non tocca. In Supabase cambia solo **dove** stanno gli schemi, non come funziona
 | Database del chatbot | Docker, `kubri_bot_dev` | progetto Supabase **dev**, schemi `bot` e `bot_queue` | progetto Supabase **prod**, schemi `bot` e `bot_queue` |
 | Database della dashboard | Supabase dev (`public`) | Supabase dev (`public`) | Supabase prod (`public`) |
 | Migrazioni del chatbot | `pnpm db:deploy` | `pnpm db:deploy` con l'URL di dev | `pnpm db:deploy` con l'URL di prod, **prima** del deploy del codice |
-| Dove girano web e worker | il tuo Mac | container in UE (piano 11) | container in UE (piano 11) |
+| Dove girano web e worker | il tuo Mac | Fly.io, app `kubri-chatbot-dev` (`docs/deploy-fly.md`) | Fly.io, app `kubri-chatbot` (`docs/deploy-fly.md`) |
 
 Cosa succede, in ordine (piano 11 per i dettagli):
 

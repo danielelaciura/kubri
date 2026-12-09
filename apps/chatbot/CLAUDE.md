@@ -303,6 +303,17 @@ pnpm cli web start                    # WhatsApp webhooks on PORT (needs META_AP
 pnpm cli worker start --channel meta --nlu llm --translator llm   # replies go to WhatsApp (default: the terminal)
 ```
 
+**Deploy (Fly.io, D146):** one image (`Dockerfile`, built from the repo root, ignore file
+`Dockerfile.dockerignore`), two process groups `web` and `worker` (`fly.toml`). Procedure,
+secrets and rollback: `docs/deploy-fly.md`. Migrations are applied by hand before `fly deploy`,
+never from the machines.
+
+```bash
+docker build -f apps/chatbot/Dockerfile -t kubri-chatbot:local .   # from the repo root
+fly deploy . --config apps/chatbot/fly.toml --dockerfile apps/chatbot/Dockerfile \
+  --ignorefile apps/chatbot/Dockerfile.dockerignore --ha=false     # from the repo root
+```
+
 - **Kubri (plan 10).** The worker needs `KUBRI_BASE_URL` and `CHATBOT_WEBHOOK_SECRET` (both or
   neither; required with `NODE_ENV=production`). Without them, outside production, it starts with
   a warning and `kubri-webhook` jobs go to `kubri-webhook-dead` with reason `not_configured`.

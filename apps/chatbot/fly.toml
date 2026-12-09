@@ -1,0 +1,59 @@
+# Fly.io configuration of the chatbot (one image, two process groups: web and worker).
+# Deploy from the REPOSITORY ROOT (the build needs packages/contracts and the lockfile):
+#   fly deploy . --config apps/chatbot/fly.toml --dockerfile apps/chatbot/Dockerfile \
+#     --ignorefile apps/chatbot/Dockerfile.dockerignore
+# Full procedure (secrets, migrations first, checks): docs/deploy-fly.md.
+
+# App names are global on Fly: change it if "kubri-chatbot" is taken.
+app = "kubri-chatbot"
+# London: the closest Fly region to the production Supabase (eu-west-1, Ireland).
+primary_region = "lhr"
+
+# The worker drains its jobs on SIGTERM for up to workerStopTimeoutMs (90 s with the
+# defaults, CLAUDE.md "Worker"): give it more before Fly sends SIGKILL (Fly's maximum: 300 s).
+kill_signal = "SIGTERM"
+kill_timeout = 120
+
+[env]
+  NODE_ENV = "production"
+  LOG_LEVEL = "info"
+  PORT = "8080"
+
+# The image's ENTRYPOINT is `node --import tsx src/cli/main.ts`: these are its arguments.
+[processes]
+  web = "web start"
+  worker = "worker start --channel meta --nlu llm --translator llm"
+
+# Only web receives traffic (Meta's webhook). Always on: a stopped machine would answer
+# Meta late, and the worker has no HTTP service at all.
+[http_service]
+  processes = ["web"]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = false
+  min_machines_running = 1
+
+  # /health also pings the database (503 when it does not answer).
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "20s"
+
+[[restart]]
+  policy = "always"
+  processes = ["web", "worker"]
+
+# Measured locally (docs/deploy-fly.md): web ~230-340 MB resident (tsx compiles at start),
+# worker ~170-200 MB idle. 256 MB is too tight for web: both get 512 MB.
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+  processes = ["web"]
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+  processes = ["worker"]

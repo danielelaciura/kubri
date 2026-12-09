@@ -62,3 +62,18 @@ jobs:
         env:
           PGPASSWORD: postgres
       - run: pnpm test:integration
+
+  # The deploy image (D146) is built on every change, never pushed: a broken Dockerfile or
+  # ignore file shows up here, not during a deploy.
+  image:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f apps/chatbot/Dockerfile -t kubri-chatbot:ci .
+      - name: The image contains no .env file
+        run: |
+          found=$(docker run --rm --entrypoint sh kubri-chatbot:ci -c 'find / \( -name ".env" -o -name ".env.*" \) ! -name ".env.example" -not -path "/proc/*" 2>/dev/null')
+          if [ -n "$found" ]; then echo "$found"; exit 1; fi

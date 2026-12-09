@@ -1,0 +1,23 @@
+# Ignore file of apps/chatbot/Dockerfile (build context = repository root).
+# BuildKit reads it next to the Dockerfile; fly deploy gets it with --ignorefile.
+# The last matching line wins: keep the exclusions below the "!apps/chatbot" exception.
+apps/*
+!apps/chatbot
+# Secrets never enter the image: every .env file is excluded.
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules
+**/.git
+**/.next
+**/dist
+**/coverage
+**/src/generated
+# Evals (synthetic datasets, baselines, reports) run from a laptop, never in production.
+apps/chatbot/evals
+apps/chatbot/tests
+apps/chatbot/docs
+supabase
+docs
+.github
+.claude

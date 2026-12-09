@@ -10,6 +10,7 @@ import { buildWaLink } from "@/lib/whatsapp/build-link";
 import { LandingFlow } from "@/components/landing/landing-flow";
 import { LocaleFlag } from "@/components/landing/locale-flag";
 import { LandingFooter } from "@/components/landing/landing-footer";
+import { PartnerBrand } from "@/components/landing/partner-brand";
 
 // Route segment config: server actions invoked from this page (CV extraction)
 // inherit this budget (Next 16 docs, route-segment-config/maxDuration).
@@ -33,14 +34,15 @@ async function resolve({ params, searchParams }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { landing, locale } = await resolve(props);
-  const t = getDictionary(locale).landing;
   // Shared by link/QR only; keep it out of search engines (less bot traffic).
-  return { title: t.metaTitle.replace("{org}", landing.organization.name), robots: { index: false, follow: false } };
+  return { title: landing.texts[locale].title, robots: { index: false, follow: false } };
 }
 
 export default async function CandidateLandingPage(props: Props) {
   const { landing, locale } = await resolve(props);
   const t = getDictionary(locale).landing;
+  // Written per landing in the admin, one version per language.
+  const texts = landing.texts[locale];
 
   // Built server-side: the pool (externalKey, globalSharing) never reaches the client.
   const waNumber = process.env.KUBRI_WHATSAPP_NUMBER ?? "";
@@ -52,11 +54,12 @@ export default async function CandidateLandingPage(props: Props) {
 
   return (
     <I18nProvider locale={locale}>
-      {/* White top bar: Kubri wordmark on the left, language switch on the right. */}
+      {/* White top bar: Kubri logo on the left, language switch on the right. */}
       <div className="border-b bg-white">
         {/* Full width, not the content column: logo and switch sit at the page edges. */}
         <div className="flex h-11 w-full items-center justify-between px-4 sm:px-6">
-          <Image src="/kubri-wordmark.png" alt="Kubri" width={56} height={16} priority className="h-4 w-auto" />
+          {/* Full logo (mark + wordmark), 300×96 source shown at 24px for sharp high-DPI rendering. */}
+          <Image src="/kubri-lockup.png" alt="Kubri" width={75} height={24} priority className="h-6 w-auto" />
           <a
             href={`?lang=${otherLocale}`} hrefLang={otherLocale} lang={otherLocale}
             // Full bar height: a 44px touch target.
@@ -72,10 +75,18 @@ export default async function CandidateLandingPage(props: Props) {
       <div className="flex-1 bg-[#f8f8f8]">
         <main lang={locale} className="mx-auto w-full max-w-2xl space-y-6 px-4 py-10">
           <header className="space-y-2">
-            <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-              {t.headline.replace("{org}", landing.organization.name)}
-            </h1>
-            <p className="max-w-prose text-pretty text-muted-foreground">{t.intro}</p>
+            {/* The Global landing belongs to Kubri, already in the top bar. */}
+            {!landing.pool.isGlobal && (
+              <div className="pb-2">
+                <PartnerBrand
+                  name={landing.brandName}
+                  tagline={texts.tagline}
+                  logoSrc={landing.logoVersion ? `/candidati/${landing.slug}/logo?v=${landing.logoVersion}` : null}
+                />
+              </div>
+            )}
+            <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{texts.title}</h1>
+            {texts.subtitle && <p className="max-w-prose text-pretty text-muted-foreground">{texts.subtitle}</p>}
           </header>
           <LandingFlow
             slug={landing.slug}
@@ -83,7 +94,8 @@ export default async function CandidateLandingPage(props: Props) {
             orgName={landing.organization.name}
             waLink={waLink}
             privacyPolicyUrl={landing.privacyPolicyUrl}
-            showShare={landing.pool.globalSharing === "WEBHOOK"}
+            isGlobal={landing.pool.isGlobal}
+            showShare={!landing.pool.isGlobal && landing.pool.globalSharing === "WEBHOOK"}
             turnstileSiteKey={process.env.TURNSTILE_SITE_KEY ?? ""}
           />
         </main>

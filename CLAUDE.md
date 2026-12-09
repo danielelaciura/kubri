@@ -28,7 +28,8 @@ kubri/                              ← workspace root (orchestrator, no app cod
 ├── apps/
 │   ├── dashboard/                  ← the operator dashboard
 │   ├── chatbot/                    ← WhatsApp interview engine (replaces the Make bot)
-│   └── assessment/                 ← public skills-assessment app (separate domain, no DB)
+│   ├── assessment/                 ← public skills-assessment app (separate domain, no DB)
+│   └── apl-demo/                   ← static Kubri x APL sales demo (fake data, no DB), proxied by the dashboard under a secret path
 ├── packages/
 │   └── contracts/                  ← @kubri/contracts: shared Zod payload schemas
 ├── supabase/                       ← Edge Functions (deployed via Supabase CLI)

@@ -1801,6 +1801,14 @@ export const CandidateLandingPageScalarFieldEnum = {
   poolId: 'poolId',
   enabled: 'enabled',
   privacyPolicyUrl: 'privacyPolicyUrl',
+  titleIt: 'titleIt',
+  titleEn: 'titleEn',
+  subtitleIt: 'subtitleIt',
+  subtitleEn: 'subtitleEn',
+  logoPath: 'logoPath',
+  brandName: 'brandName',
+  taglineIt: 'taglineIt',
+  taglineEn: 'taglineEn',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

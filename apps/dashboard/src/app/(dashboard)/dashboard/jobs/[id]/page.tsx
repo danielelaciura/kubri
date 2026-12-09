@@ -10,6 +10,7 @@ import type { Dictionary } from "@/lib/i18n/types";
 import { getJobDescription } from "@/lib/jobs/service";
 import { replaceJobMatchSnapshot, type JobMatchSnapshotEntry } from "@/lib/jobs/match-snapshot";
 import { getCandidatesForOrg } from "@/lib/candidates/service";
+import { hasCandidateName } from "@/lib/candidates/completeness";
 import { rankCandidates, type RankedCandidate } from "@/lib/jobs/matcher";
 import { rerankCandidates } from "@/lib/llm/rerank";
 import { Badge } from "@/components/ui/badge";
@@ -152,7 +153,9 @@ async function Matches({ jd, orgId, t }: { jd: JdForMatchingLocal; orgId: string
 
   let ranked: RankedCandidate[];
   try {
-    const candidates = await getCandidatesForOrg(orgId);
+    // Same rule as the candidate list: interviews still without a name are
+    // incomplete and must not be ranked (they rendered as nameless rows).
+    const candidates = (await getCandidatesForOrg(orgId)).filter(hasCandidateName);
     ranked = await rankCandidates(jd, candidates);
   } catch (e) {
     const isUnavailable =

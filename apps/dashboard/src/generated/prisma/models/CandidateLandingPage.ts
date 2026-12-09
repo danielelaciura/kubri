@@ -32,6 +32,14 @@ export type CandidateLandingPageMinAggregateOutputType = {
   poolId: string | null
   enabled: boolean | null
   privacyPolicyUrl: string | null
+  titleIt: string | null
+  titleEn: string | null
+  subtitleIt: string | null
+  subtitleEn: string | null
+  logoPath: string | null
+  brandName: string | null
+  taglineIt: string | null
+  taglineEn: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -43,6 +51,14 @@ export type CandidateLandingPageMaxAggregateOutputType = {
   poolId: string | null
   enabled: boolean | null
   privacyPolicyUrl: string | null
+  titleIt: string | null
+  titleEn: string | null
+  subtitleIt: string | null
+  subtitleEn: string | null
+  logoPath: string | null
+  brandName: string | null
+  taglineIt: string | null
+  taglineEn: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -54,6 +70,14 @@ export type CandidateLandingPageCountAggregateOutputType = {
   poolId: number
   enabled: number
   privacyPolicyUrl: number
+  titleIt: number
+  titleEn: number
+  subtitleIt: number
+  subtitleEn: number
+  logoPath: number
+  brandName: number
+  taglineIt: number
+  taglineEn: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -67,6 +91,14 @@ export type CandidateLandingPageMinAggregateInputType = {
   poolId?: true
   enabled?: true
   privacyPolicyUrl?: true
+  titleIt?: true
+  titleEn?: true
+  subtitleIt?: true
+  subtitleEn?: true
+  logoPath?: true
+  brandName?: true
+  taglineIt?: true
+  taglineEn?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -78,6 +110,14 @@ export type CandidateLandingPageMaxAggregateInputType = {
   poolId?: true
   enabled?: true
   privacyPolicyUrl?: true
+  titleIt?: true
+  titleEn?: true
+  subtitleIt?: true
+  subtitleEn?: true
+  logoPath?: true
+  brandName?: true
+  taglineIt?: true
+  taglineEn?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -89,6 +129,14 @@ export type CandidateLandingPageCountAggregateInputType = {
   poolId?: true
   enabled?: true
   privacyPolicyUrl?: true
+  titleIt?: true
+  titleEn?: true
+  subtitleIt?: true
+  subtitleEn?: true
+  logoPath?: true
+  brandName?: true
+  taglineIt?: true
+  taglineEn?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -172,7 +220,15 @@ export type CandidateLandingPageGroupByOutputType = {
   organizationId: string
   poolId: string
   enabled: boolean
-  privacyPolicyUrl: string
+  privacyPolicyUrl: string | null
+  titleIt: string
+  titleEn: string
+  subtitleIt: string | null
+  subtitleEn: string | null
+  logoPath: string | null
+  brandName: string
+  taglineIt: string | null
+  taglineEn: string | null
   createdAt: Date
   updatedAt: Date
   _count: CandidateLandingPageCountAggregateOutputType | null
@@ -204,7 +260,15 @@ export type CandidateLandingPageWhereInput = {
   organizationId?: Prisma.UuidFilter<"CandidateLandingPage"> | string
   poolId?: Prisma.UuidFilter<"CandidateLandingPage"> | string
   enabled?: Prisma.BoolFilter<"CandidateLandingPage"> | boolean
-  privacyPolicyUrl?: Prisma.StringFilter<"CandidateLandingPage"> | string
+  privacyPolicyUrl?: Prisma.StringNullableFilter<"CandidateLandingPage"> | string | null
+  titleIt?: Prisma.StringFilter<"CandidateLandingPage"> | string
+  titleEn?: Prisma.StringFilter<"CandidateLandingPage"> | string
+  subtitleIt?: Prisma.StringNullableFilter<"CandidateLandingPage"> | string | null
+  subtitleEn?: Prisma.StringNullableFilter<"CandidateLandingPage"> | string | null
+  logoPath?: Prisma.StringNullableFilter<"CandidateLandingPage"> | string | null
+  brandName?: Prisma.StringFilter<"CandidateLandingPage"> | string
+  taglineIt?: Prisma.StringNullableFilter<"CandidateLandingPage"> | string | null
+  taglineEn?: Prisma.StringNullableFilter<"CandidateLandingPage"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CandidateLandingPage"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CandidateLandingPage"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -217,7 +281,15 @@ export type CandidateLandingPageOrderByWithRelationInput = {
   organizationId?: Prisma.SortOrder
   poolId?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
-  privacyPolicyUrl?: Prisma.SortOrder
+  privacyPolicyUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  titleIt?: Prisma.SortOrder
+  titleEn?: Prisma.SortOrder
+  subtitleIt?: Prisma.SortOrderInput | Prisma.SortOrder
+  subtitleEn?: Prisma.SortOrderInput | Prisma.SortOrder
+  logoPath?: Prisma.SortOrderInput | Prisma.SortOrder
+  brandName?: Prisma.SortOrder
+  taglineIt?: Prisma.SortOrderInput | Prisma.SortOrder
+  taglineEn?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
@@ -233,7 +305,15 @@ export type CandidateLandingPageWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.CandidateLandingPageWhereInput | Prisma.CandidateLandingPageWhereInput[]
   poolId?: Prisma.UuidFilter<"CandidateLandingPage"> | string
   enabled?: Prisma.BoolFilter<"CandidateLandingPage"> | boolean
-  privacyPolicyUrl?: Prisma.StringFilter<"CandidateLandingPage"> | string
+  privacyPolicyUrl?: Prisma.StringNullableFilter<"CandidateLandingPage"> | string | null
+  titleIt?: Prisma.StringFilter<"CandidateLandingPage"> | string
+  titleEn?: Prisma.StringFilter<"CandidateLandingPage"> | string
+  subtitleIt?: Prisma.StringNullableFilter<"CandidateLandingPage"> | string | null
+  subtitleEn?: Prisma.StringNullableFilter<"CandidateLandingPage"> | string | null
+  logoPath?: Prisma.StringNullableFilter<"CandidateLandingPage"> | string | null
+  brandName?: Prisma.StringFilter<"CandidateLandingPage"> | string
+  taglineIt?: Prisma.StringNullableFilter<"CandidateLandingPage"> | string | null
+  taglineEn?: Prisma.StringNullableFilter<"CandidateLandingPage"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CandidateLandingPage"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CandidateLandingPage"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -246,7 +326,15 @@ export type CandidateLandingPageOrderByWithAggregationInput = {
   organizationId?: Prisma.SortOrder
   poolId?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
-  privacyPolicyUrl?: Prisma.SortOrder
+  privacyPolicyUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  titleIt?: Prisma.SortOrder
+  titleEn?: Prisma.SortOrder
+  subtitleIt?: Prisma.SortOrderInput | Prisma.SortOrder
+  subtitleEn?: Prisma.SortOrderInput | Prisma.SortOrder
+  logoPath?: Prisma.SortOrderInput | Prisma.SortOrder
+  brandName?: Prisma.SortOrder
+  taglineIt?: Prisma.SortOrderInput | Prisma.SortOrder
+  taglineEn?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.CandidateLandingPageCountOrderByAggregateInput
@@ -263,7 +351,15 @@ export type CandidateLandingPageScalarWhereWithAggregatesInput = {
   organizationId?: Prisma.UuidWithAggregatesFilter<"CandidateLandingPage"> | string
   poolId?: Prisma.UuidWithAggregatesFilter<"CandidateLandingPage"> | string
   enabled?: Prisma.BoolWithAggregatesFilter<"CandidateLandingPage"> | boolean
-  privacyPolicyUrl?: Prisma.StringWithAggregatesFilter<"CandidateLandingPage"> | string
+  privacyPolicyUrl?: Prisma.StringNullableWithAggregatesFilter<"CandidateLandingPage"> | string | null
+  titleIt?: Prisma.StringWithAggregatesFilter<"CandidateLandingPage"> | string
+  titleEn?: Prisma.StringWithAggregatesFilter<"CandidateLandingPage"> | string
+  subtitleIt?: Prisma.StringNullableWithAggregatesFilter<"CandidateLandingPage"> | string | null
+  subtitleEn?: Prisma.StringNullableWithAggregatesFilter<"CandidateLandingPage"> | string | null
+  logoPath?: Prisma.StringNullableWithAggregatesFilter<"CandidateLandingPage"> | string | null
+  brandName?: Prisma.StringWithAggregatesFilter<"CandidateLandingPage"> | string
+  taglineIt?: Prisma.StringNullableWithAggregatesFilter<"CandidateLandingPage"> | string | null
+  taglineEn?: Prisma.StringNullableWithAggregatesFilter<"CandidateLandingPage"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CandidateLandingPage"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"CandidateLandingPage"> | Date | string
 }
@@ -272,7 +368,15 @@ export type CandidateLandingPageCreateInput = {
   id?: string
   slug: string
   enabled?: boolean
-  privacyPolicyUrl: string
+  privacyPolicyUrl?: string | null
+  titleIt: string
+  titleEn: string
+  subtitleIt?: string | null
+  subtitleEn?: string | null
+  logoPath?: string | null
+  brandName: string
+  taglineIt?: string | null
+  taglineEn?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutLandingPageInput
@@ -285,7 +389,15 @@ export type CandidateLandingPageUncheckedCreateInput = {
   organizationId: string
   poolId: string
   enabled?: boolean
-  privacyPolicyUrl: string
+  privacyPolicyUrl?: string | null
+  titleIt: string
+  titleEn: string
+  subtitleIt?: string | null
+  subtitleEn?: string | null
+  logoPath?: string | null
+  brandName: string
+  taglineIt?: string | null
+  taglineEn?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -294,7 +406,15 @@ export type CandidateLandingPageUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  privacyPolicyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyPolicyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleIt?: Prisma.StringFieldUpdateOperationsInput | string
+  titleEn?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitleIt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtitleEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brandName?: Prisma.StringFieldUpdateOperationsInput | string
+  taglineIt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taglineEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutLandingPageNestedInput
@@ -307,7 +427,15 @@ export type CandidateLandingPageUncheckedUpdateInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   poolId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  privacyPolicyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyPolicyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleIt?: Prisma.StringFieldUpdateOperationsInput | string
+  titleEn?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitleIt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtitleEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brandName?: Prisma.StringFieldUpdateOperationsInput | string
+  taglineIt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taglineEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -318,7 +446,15 @@ export type CandidateLandingPageCreateManyInput = {
   organizationId: string
   poolId: string
   enabled?: boolean
-  privacyPolicyUrl: string
+  privacyPolicyUrl?: string | null
+  titleIt: string
+  titleEn: string
+  subtitleIt?: string | null
+  subtitleEn?: string | null
+  logoPath?: string | null
+  brandName: string
+  taglineIt?: string | null
+  taglineEn?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -327,7 +463,15 @@ export type CandidateLandingPageUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  privacyPolicyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyPolicyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleIt?: Prisma.StringFieldUpdateOperationsInput | string
+  titleEn?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitleIt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtitleEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brandName?: Prisma.StringFieldUpdateOperationsInput | string
+  taglineIt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taglineEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -338,7 +482,15 @@ export type CandidateLandingPageUncheckedUpdateManyInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   poolId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  privacyPolicyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyPolicyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleIt?: Prisma.StringFieldUpdateOperationsInput | string
+  titleEn?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitleIt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtitleEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brandName?: Prisma.StringFieldUpdateOperationsInput | string
+  taglineIt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taglineEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -365,6 +517,14 @@ export type CandidateLandingPageCountOrderByAggregateInput = {
   poolId?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
   privacyPolicyUrl?: Prisma.SortOrder
+  titleIt?: Prisma.SortOrder
+  titleEn?: Prisma.SortOrder
+  subtitleIt?: Prisma.SortOrder
+  subtitleEn?: Prisma.SortOrder
+  logoPath?: Prisma.SortOrder
+  brandName?: Prisma.SortOrder
+  taglineIt?: Prisma.SortOrder
+  taglineEn?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -376,6 +536,14 @@ export type CandidateLandingPageMaxOrderByAggregateInput = {
   poolId?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
   privacyPolicyUrl?: Prisma.SortOrder
+  titleIt?: Prisma.SortOrder
+  titleEn?: Prisma.SortOrder
+  subtitleIt?: Prisma.SortOrder
+  subtitleEn?: Prisma.SortOrder
+  logoPath?: Prisma.SortOrder
+  brandName?: Prisma.SortOrder
+  taglineIt?: Prisma.SortOrder
+  taglineEn?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -387,6 +555,14 @@ export type CandidateLandingPageMinOrderByAggregateInput = {
   poolId?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
   privacyPolicyUrl?: Prisma.SortOrder
+  titleIt?: Prisma.SortOrder
+  titleEn?: Prisma.SortOrder
+  subtitleIt?: Prisma.SortOrder
+  subtitleEn?: Prisma.SortOrder
+  logoPath?: Prisma.SortOrder
+  brandName?: Prisma.SortOrder
+  taglineIt?: Prisma.SortOrder
+  taglineEn?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -469,7 +645,15 @@ export type CandidateLandingPageCreateWithoutOrganizationInput = {
   id?: string
   slug: string
   enabled?: boolean
-  privacyPolicyUrl: string
+  privacyPolicyUrl?: string | null
+  titleIt: string
+  titleEn: string
+  subtitleIt?: string | null
+  subtitleEn?: string | null
+  logoPath?: string | null
+  brandName: string
+  taglineIt?: string | null
+  taglineEn?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   pool: Prisma.PoolCreateNestedOneWithoutLandingPagesInput
@@ -480,7 +664,15 @@ export type CandidateLandingPageUncheckedCreateWithoutOrganizationInput = {
   slug: string
   poolId: string
   enabled?: boolean
-  privacyPolicyUrl: string
+  privacyPolicyUrl?: string | null
+  titleIt: string
+  titleEn: string
+  subtitleIt?: string | null
+  subtitleEn?: string | null
+  logoPath?: string | null
+  brandName: string
+  taglineIt?: string | null
+  taglineEn?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -505,7 +697,15 @@ export type CandidateLandingPageUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  privacyPolicyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyPolicyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleIt?: Prisma.StringFieldUpdateOperationsInput | string
+  titleEn?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitleIt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtitleEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brandName?: Prisma.StringFieldUpdateOperationsInput | string
+  taglineIt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taglineEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pool?: Prisma.PoolUpdateOneRequiredWithoutLandingPagesNestedInput
@@ -516,7 +716,15 @@ export type CandidateLandingPageUncheckedUpdateWithoutOrganizationInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   poolId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  privacyPolicyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyPolicyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleIt?: Prisma.StringFieldUpdateOperationsInput | string
+  titleEn?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitleIt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtitleEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brandName?: Prisma.StringFieldUpdateOperationsInput | string
+  taglineIt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taglineEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -525,7 +733,15 @@ export type CandidateLandingPageCreateWithoutPoolInput = {
   id?: string
   slug: string
   enabled?: boolean
-  privacyPolicyUrl: string
+  privacyPolicyUrl?: string | null
+  titleIt: string
+  titleEn: string
+  subtitleIt?: string | null
+  subtitleEn?: string | null
+  logoPath?: string | null
+  brandName: string
+  taglineIt?: string | null
+  taglineEn?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutLandingPageInput
@@ -536,7 +752,15 @@ export type CandidateLandingPageUncheckedCreateWithoutPoolInput = {
   slug: string
   organizationId: string
   enabled?: boolean
-  privacyPolicyUrl: string
+  privacyPolicyUrl?: string | null
+  titleIt: string
+  titleEn: string
+  subtitleIt?: string | null
+  subtitleEn?: string | null
+  logoPath?: string | null
+  brandName: string
+  taglineIt?: string | null
+  taglineEn?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -576,7 +800,15 @@ export type CandidateLandingPageScalarWhereInput = {
   organizationId?: Prisma.UuidFilter<"CandidateLandingPage"> | string
   poolId?: Prisma.UuidFilter<"CandidateLandingPage"> | string
   enabled?: Prisma.BoolFilter<"CandidateLandingPage"> | boolean
-  privacyPolicyUrl?: Prisma.StringFilter<"CandidateLandingPage"> | string
+  privacyPolicyUrl?: Prisma.StringNullableFilter<"CandidateLandingPage"> | string | null
+  titleIt?: Prisma.StringFilter<"CandidateLandingPage"> | string
+  titleEn?: Prisma.StringFilter<"CandidateLandingPage"> | string
+  subtitleIt?: Prisma.StringNullableFilter<"CandidateLandingPage"> | string | null
+  subtitleEn?: Prisma.StringNullableFilter<"CandidateLandingPage"> | string | null
+  logoPath?: Prisma.StringNullableFilter<"CandidateLandingPage"> | string | null
+  brandName?: Prisma.StringFilter<"CandidateLandingPage"> | string
+  taglineIt?: Prisma.StringNullableFilter<"CandidateLandingPage"> | string | null
+  taglineEn?: Prisma.StringNullableFilter<"CandidateLandingPage"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CandidateLandingPage"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CandidateLandingPage"> | Date | string
 }
@@ -586,7 +818,15 @@ export type CandidateLandingPageCreateManyPoolInput = {
   slug: string
   organizationId: string
   enabled?: boolean
-  privacyPolicyUrl: string
+  privacyPolicyUrl?: string | null
+  titleIt: string
+  titleEn: string
+  subtitleIt?: string | null
+  subtitleEn?: string | null
+  logoPath?: string | null
+  brandName: string
+  taglineIt?: string | null
+  taglineEn?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -595,7 +835,15 @@ export type CandidateLandingPageUpdateWithoutPoolInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  privacyPolicyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyPolicyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleIt?: Prisma.StringFieldUpdateOperationsInput | string
+  titleEn?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitleIt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtitleEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brandName?: Prisma.StringFieldUpdateOperationsInput | string
+  taglineIt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taglineEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutLandingPageNestedInput
@@ -606,7 +854,15 @@ export type CandidateLandingPageUncheckedUpdateWithoutPoolInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  privacyPolicyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyPolicyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleIt?: Prisma.StringFieldUpdateOperationsInput | string
+  titleEn?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitleIt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtitleEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brandName?: Prisma.StringFieldUpdateOperationsInput | string
+  taglineIt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taglineEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -616,7 +872,15 @@ export type CandidateLandingPageUncheckedUpdateManyWithoutPoolInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  privacyPolicyUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  privacyPolicyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleIt?: Prisma.StringFieldUpdateOperationsInput | string
+  titleEn?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitleIt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtitleEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brandName?: Prisma.StringFieldUpdateOperationsInput | string
+  taglineIt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taglineEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -630,6 +894,14 @@ export type CandidateLandingPageSelect<ExtArgs extends runtime.Types.Extensions.
   poolId?: boolean
   enabled?: boolean
   privacyPolicyUrl?: boolean
+  titleIt?: boolean
+  titleEn?: boolean
+  subtitleIt?: boolean
+  subtitleEn?: boolean
+  logoPath?: boolean
+  brandName?: boolean
+  taglineIt?: boolean
+  taglineEn?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -643,6 +915,14 @@ export type CandidateLandingPageSelectCreateManyAndReturn<ExtArgs extends runtim
   poolId?: boolean
   enabled?: boolean
   privacyPolicyUrl?: boolean
+  titleIt?: boolean
+  titleEn?: boolean
+  subtitleIt?: boolean
+  subtitleEn?: boolean
+  logoPath?: boolean
+  brandName?: boolean
+  taglineIt?: boolean
+  taglineEn?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -656,6 +936,14 @@ export type CandidateLandingPageSelectUpdateManyAndReturn<ExtArgs extends runtim
   poolId?: boolean
   enabled?: boolean
   privacyPolicyUrl?: boolean
+  titleIt?: boolean
+  titleEn?: boolean
+  subtitleIt?: boolean
+  subtitleEn?: boolean
+  logoPath?: boolean
+  brandName?: boolean
+  taglineIt?: boolean
+  taglineEn?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -669,11 +957,19 @@ export type CandidateLandingPageSelectScalar = {
   poolId?: boolean
   enabled?: boolean
   privacyPolicyUrl?: boolean
+  titleIt?: boolean
+  titleEn?: boolean
+  subtitleIt?: boolean
+  subtitleEn?: boolean
+  logoPath?: boolean
+  brandName?: boolean
+  taglineIt?: boolean
+  taglineEn?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CandidateLandingPageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "organizationId" | "poolId" | "enabled" | "privacyPolicyUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["candidateLandingPage"]>
+export type CandidateLandingPageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "organizationId" | "poolId" | "enabled" | "privacyPolicyUrl" | "titleIt" | "titleEn" | "subtitleIt" | "subtitleEn" | "logoPath" | "brandName" | "taglineIt" | "taglineEn" | "createdAt" | "updatedAt", ExtArgs["result"]["candidateLandingPage"]>
 export type CandidateLandingPageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   pool?: boolean | Prisma.PoolDefaultArgs<ExtArgs>
@@ -699,7 +995,28 @@ export type $CandidateLandingPagePayload<ExtArgs extends runtime.Types.Extension
     organizationId: string
     poolId: string
     enabled: boolean
-    privacyPolicyUrl: string
+    /**
+     * The organization's own notice, optional: Kubri's notice always applies.
+     */
+    privacyPolicyUrl: string | null
+    /**
+     * Page headline and optional intro, written per landing, one per UI language.
+     */
+    titleIt: string
+    titleEn: string
+    subtitleIt: string | null
+    subtitleEn: string | null
+    /**
+     * Partner logo (re-encoded PNG in the candidate-documents bucket) and the
+     * optional line shown under the organization name, per UI language.
+     */
+    logoPath: string | null
+    /**
+     * Name shown next to the logo (free text, e.g. "Activa Group").
+     */
+    brandName: string
+    taglineIt: string | null
+    taglineEn: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["candidateLandingPage"]>
@@ -1133,6 +1450,14 @@ export interface CandidateLandingPageFieldRefs {
   readonly poolId: Prisma.FieldRef<"CandidateLandingPage", 'String'>
   readonly enabled: Prisma.FieldRef<"CandidateLandingPage", 'Boolean'>
   readonly privacyPolicyUrl: Prisma.FieldRef<"CandidateLandingPage", 'String'>
+  readonly titleIt: Prisma.FieldRef<"CandidateLandingPage", 'String'>
+  readonly titleEn: Prisma.FieldRef<"CandidateLandingPage", 'String'>
+  readonly subtitleIt: Prisma.FieldRef<"CandidateLandingPage", 'String'>
+  readonly subtitleEn: Prisma.FieldRef<"CandidateLandingPage", 'String'>
+  readonly logoPath: Prisma.FieldRef<"CandidateLandingPage", 'String'>
+  readonly brandName: Prisma.FieldRef<"CandidateLandingPage", 'String'>
+  readonly taglineIt: Prisma.FieldRef<"CandidateLandingPage", 'String'>
+  readonly taglineEn: Prisma.FieldRef<"CandidateLandingPage", 'String'>
   readonly createdAt: Prisma.FieldRef<"CandidateLandingPage", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"CandidateLandingPage", 'DateTime'>
 }

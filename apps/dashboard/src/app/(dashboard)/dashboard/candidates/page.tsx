@@ -4,6 +4,7 @@ import {
   getCandidatesForOrg,
   getCandidatesForPool,
 } from "@/lib/candidates/service";
+import { hasCandidateName } from "@/lib/candidates/completeness";
 import { prisma } from "@/lib/db";
 import { filterCandidates, sortCandidates, paginateCandidates } from "@/lib/candidates/filter";
 import { candidateFiltersSchema, toFiltersAndSort } from "@/lib/validations/candidate-filters";
@@ -80,7 +81,7 @@ export default async function CandidatesPage({ searchParams }: CandidatesPagePro
   } catch {
     errorMessage = t.candidates.loadError;
   }
-  candidates = candidates.filter((c) => c.lastName.trim() !== "");
+  candidates = candidates.filter(hasCandidateName);
 
   const lists = user.organizationId
     ? await getListOptionsForOrg(user.organizationId)

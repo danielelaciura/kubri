@@ -47,6 +47,12 @@ const m = <T>(f: T) => f as unknown as ReturnType<typeof vi.fn>;
 const IMPORT_ID = "22222222-2222-4222-8222-222222222222";
 const LANDING: ActiveLanding = {
   id: "33333333-3333-4333-8333-333333333333", slug: "coop-sole", privacyPolicyUrl: "https://x.it/p",
+  texts: {
+    it: { title: "Candidati con Coop Sole", subtitle: null, tagline: null },
+    en: { title: "Apply to Coop Sole", subtitle: null, tagline: null },
+  },
+  brandName: "Coop Sole",
+  logoVersion: null,
   organization: { id: "o-1", name: "Coop Sole" },
   pool: { id: "p-1", isGlobal: false, globalSharing: "WEBHOOK", externalKey: "SOLE", slug: "sole" },
 };
@@ -167,6 +173,7 @@ describe("registerLandingUpload", () => {
     expect(m(registerUpload)).toHaveBeenCalledWith({
       importId: IMPORT_ID, organizationId: "o-1", poolId: "p-1", origin: "PUBLIC_LINK",
       createdById: null, fileName: "cv.pdf", maxBytes: PUBLIC_MAX_DOCUMENT_BYTES, inspect: true,
+      allowedKinds: ["pdf", "docx"],
     });
   });
 
@@ -353,7 +360,7 @@ describe("confirmLandingImport", () => {
         landingPageId: LANDING.id,
         consent: {
           privacyPolicyUrl: "https://x.it/p", kubriPrivacyPolicyUrl: "https://www.kubri.it/privacy",
-          acceptedAt: "2026-10-29T10:00:00.000Z", shareWithGlobal: true, textVersion: "2026-11-01",
+          acceptedAt: "2026-10-29T10:00:00.000Z", shareWithGlobal: true, textVersion: "2026-11-04",
         },
         place: { placeId: "ChIJ1", source: "google", resolvedAt: "2026-10-29T10:00:00.000Z" },
       },
@@ -369,7 +376,7 @@ describe("confirmLandingImport", () => {
         ipHash: CTX.ipHash,
         consent: {
           privacyPolicyUrl: "https://x.it/p", kubriPrivacyPolicyUrl: "https://www.kubri.it/privacy",
-          acceptedAt: "2026-10-29T10:00:00.000Z", shareWithGlobal: true, textVersion: "2026-11-01",
+          acceptedAt: "2026-10-29T10:00:00.000Z", shareWithGlobal: true, textVersion: "2026-11-04",
         },
         place: { placeId: "ChIJ1", source: "google", resolvedAt: "2026-10-29T10:00:00.000Z" },
       },
@@ -379,6 +386,12 @@ describe("confirmLandingImport", () => {
   it("ignores the share checkbox when the pool is not consent-driven", async () => {
     await confirmLandingImport({ ...LANDING, pool: { ...LANDING.pool, globalSharing: "NEVER" } }, IMPORT_ID, CONTACT, CTX);
     expect(m(confirmImport).mock.calls[0]![0].consentToShare).toBe(false);
+  });
+
+  it("always shares a candidate of the Global pool", async () => {
+    const global = { ...LANDING, pool: { ...LANDING.pool, isGlobal: true, globalSharing: "NEVER" as const } };
+    await confirmLandingImport(global, IMPORT_ID, { ...CONTACT, shareWithGlobal: false }, CTX);
+    expect(m(confirmImport).mock.calls[0]![0].consentToShare).toBe(true);
   });
 
   it("rejects an invalid contact", async () => {

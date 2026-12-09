@@ -24,8 +24,8 @@ import { CvIcon, WhatsAppIcon } from "./landing-icons";
 import { TurnstileWidget } from "./turnstile-widget";
 
 const ACCEPT =
-  ".pdf,.docx,.jpg,.jpeg,.png,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png";
-const ALLOWED_EXTENSIONS = [".pdf", ".docx", ".jpg", ".jpeg", ".png"];
+  ".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+const ALLOWED_EXTENSIONS = [".pdf", ".docx"];
 const MAX_BYTES = 5 * 1024 * 1024;
 const BUCKET = "candidate-documents";
 /** IN_PROGRESS (another request is extracting): poll every 4 s, ~60 s in all. */
@@ -116,7 +116,9 @@ export interface LandingFlowProps {
   locale: string;
   orgName: string;
   waLink: string | null;
-  privacyPolicyUrl: string;
+  privacyPolicyUrl: string | null;
+  /** The landing feeds the Global pool (internal Kubri organization). */
+  isGlobal: boolean;
   showShare: boolean;
   turnstileSiteKey: string;
 }
@@ -541,7 +543,7 @@ export function LandingFlow(props: LandingFlowProps) {
             <p className="text-sm text-muted-foreground">{org(t.contactBody)}</p>
             <ContactForm
               slug={props.slug} orgName={props.orgName} prefill={step.prefill} privacyPolicyUrl={props.privacyPolicyUrl}
-              showShare={props.showShare} busy={busy} placeResetKey={placeResetKey}
+              isGlobal={props.isGlobal} showShare={props.showShare} busy={busy} placeResetKey={placeResetKey}
               onSubmit={(values) => void confirm(values)}
             />
           </CardContent>
@@ -553,7 +555,7 @@ export function LandingFlow(props: LandingFlowProps) {
           <CardContent className="flex flex-col items-center gap-2 py-12 text-center">
             <SuccessCheck />
             <p ref={headingRef} tabIndex={-1} className={`text-xl font-medium ${headingClass}`}>{t.doneTitle}</p>
-            <p className="text-muted-foreground">{org(t.doneBody)}</p>
+            <p className="text-muted-foreground">{props.isGlobal ? t.doneBodyGlobal : org(t.doneBody)}</p>
           </CardContent>
         </Card>
       )}

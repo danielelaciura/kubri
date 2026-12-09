@@ -83,7 +83,8 @@ export default async function OrgDetailPage({ params }: OrgDetailPageProps) {
   const attachablePools = allPools.filter((p) => !attachedPoolIds.has(p.id));
 
   const landing = await getLandingForOrg(id);
-  const eligiblePools = org.pools.map((op) => op.pool).filter((p) => !p.isGlobal);
+  // Global included: an internal Kubri organization may run the Global landing.
+  const eligiblePools = org.pools.map((op) => op.pool);
   const landingUrl = landing ? await landingPublicUrl(landing.slug) : null;
 
   type MemberRow = {
@@ -414,6 +415,19 @@ async function resendInvite(formData: FormData) {
                   privacyPolicyUrl: landing?.privacyPolicyUrl ?? "",
                   enabled: landing?.enabled ?? true,
                   exists: landing !== null,
+                  // A new landing starts from the standard texts, ready to edit.
+                  titleIt: landing?.titleIt ?? getDictionary("it").landing.headline.replace("{org}", org.name),
+                  titleEn: landing?.titleEn ?? getDictionary("en").landing.headline.replace("{org}", org.name),
+                  subtitleIt: landing ? (landing.subtitleIt ?? "") : getDictionary("it").landing.intro,
+                  subtitleEn: landing ? (landing.subtitleEn ?? "") : getDictionary("en").landing.intro,
+                  brandName: landing?.brandName ?? org.name,
+                  taglineIt: landing?.taglineIt ?? "",
+                  taglineEn: landing?.taglineEn ?? "",
+                  // Served by the public route, so only previewable while the landing is enabled.
+                  logoUrl: landing?.logoPath && landing.enabled
+                    ? `/candidati/${landing.slug}/logo?v=${landing.updatedAt.getTime()}`
+                    : null,
+                  hasLogo: Boolean(landing?.logoPath),
                 }}
               />
             )}
